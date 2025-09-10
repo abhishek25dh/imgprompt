@@ -9,18 +9,22 @@ import { collection, addDoc } from 'firebase/firestore';
 export default function CreateProjectPage() {
   const router = useRouter();
   const [projectName, setProjectName] = useState('');
-  const [prompts, setPrompts] = useState<Prompt[]>([{ id: Date.now(), text: '' }]);
+  // FIX: Initialize with a string ID
+  const [prompts, setPrompts] = useState<Prompt[]>([{ id: Date.now().toString(), text: '' }]);
   const [isSaving, setIsSaving] = useState(false);
 
   const addPrompt = () => {
-    setPrompts([...prompts, { id: Date.now(), text: '' }]);
+    // FIX: Add new prompts with a string ID
+    setPrompts([...prompts, { id: Date.now().toString(), text: '' }]);
   };
 
-  const deletePrompt = (idToDelete: number) => {
+  // FIX: Expect a string ID for deletion
+  const deletePrompt = (idToDelete: string) => {
     setPrompts(prompts.filter(prompt => prompt.id !== idToDelete));
   };
 
-  const handlePromptTextChange = (id: number, newText: string) => {
+  // FIX: Expect a string ID for text changes
+  const handlePromptTextChange = (id: string, newText: string) => {
     setPrompts(prompts.map(prompt => (prompt.id === id ? { ...prompt, text: newText } : prompt)));
   };
 
