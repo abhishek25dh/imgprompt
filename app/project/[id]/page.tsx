@@ -27,6 +27,7 @@ export default function ProjectPage() {
         }
         setIsLoading(false);
       });
+      // Clean up the listener when the component unmounts
       return () => unsubscribe();
     }
   }, [id]);
@@ -40,10 +41,20 @@ export default function ProjectPage() {
       const base64String = reader.result as string;
       const docRef = doc(db, "projects", id);
       
+      // THIS IS THE CRUCIAL FIX:
+      // This line creates the correct path to update the specific image
+      // inside the 'images' map in your Firestore document.
       const fieldToUpdate = `images.${promptId}`;
-      await updateDoc(docRef, {
-        [fieldToUpdate]: base64String
-      });
+      
+      try {
+        // This command sends the update to the database.
+        await updateDoc(docRef, {
+          [fieldToUpdate]: base64String
+        });
+      } catch (error) {
+        console.error("Error saving image:", error);
+        alert("Failed to save the image. Please try again.");
+      }
     };
     reader.readAsDataURL(file);
   };
@@ -58,7 +69,7 @@ export default function ProjectPage() {
   };
 
   if (isLoading) return <div className="p-8">Loading project from the cloud...</div>;
-  if (!project) return <div className="p-8">Project not found or you don't have access.</div>;
+  if (!project) return <div className="p-8">Project not found.</div>;
 
   return (
     <main className="min-h-screen p-4 sm:p-8">
@@ -76,11 +87,13 @@ export default function ProjectPage() {
                     <p className="font-semibold text-slate-800">{prompt.text || <span className="text-slate-400 italic">No prompt text</span>}</p>
                 </div>
                 <div className="flex items-center gap-4">
+                    {/* Check if images exist and if the specific prompt image exists */}
                     {project.images && project.images[prompt.id] && (
                         <img src={project.images[prompt.id]} alt="Preview" className="w-20 h-20 object-cover rounded-lg"/>
                     )}
                     <label className="cursor-pointer bg-slate-600 text-white font-semibold px-4 py-2 rounded-lg hover:bg-slate-700 transition-colors">
                         Upload Image
+                        {/* We use Number(prompt.id) to ensure the key is a number */}
                         <input type="file" accept="image/*" className="hidden" onChange={(e) => handleImageUpload(e, Number(prompt.id))} />
                     </label>
                 </div>
