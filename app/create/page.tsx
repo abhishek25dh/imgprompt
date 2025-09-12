@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Prompt } from '../../lib/types';
-import { db } from '../../lib/firebase';
+import { Prompt } from '@/lib/types';
+import { db } from '@/lib/firebase';
 import { collection, addDoc } from 'firebase/firestore';
 
 export default function CreateProjectPage() {
@@ -93,7 +93,7 @@ export default function CreateProjectPage() {
             + Add Prompt
           </button>
           <button onClick={saveProject} disabled={isSaving} className="bg-blue-600 text-white font-semibold px-6 py-2 rounded-lg shadow-md hover:bg-blue-700 transition-colors disabled:bg-slate-400">
-            {isSaving ? "Saving..." : "Save Project"}
+            {isSaving ? "Saving..." : "Save Projects"}
           </button>
         </div>
       </div>
