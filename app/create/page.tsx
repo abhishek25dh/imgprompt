@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Prompt } from '@/lib/types';
-import { db } from '@/lib/firebase';
+import { Prompt } from '../../lib/types';
+import { db } from '../../lib/firebase';
 import { collection, addDoc } from 'firebase/firestore';
 
 export default function CreateProjectPage() {
@@ -55,7 +55,7 @@ export default function CreateProjectPage() {
   return (
     <main className="min-h-screen p-4 sm:p-8">
       <div className="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-md border border-slate-200">
-        <h1 className="text-3xl font-bold text-slate-800 mb-6">Create a New Shared Project</h1>
+        <h1 className="text-3xl font-bold text-slate-800 mb-6">Create New Shared Project</h1>
         
         <div className="mb-6">
           <label htmlFor="projectName" className="block text-lg font-medium text-slate-700 mb-2">Project Name</label>
@@ -93,7 +93,7 @@ export default function CreateProjectPage() {
             + Add Prompt
           </button>
           <button onClick={saveProject} disabled={isSaving} className="bg-blue-600 text-white font-semibold px-6 py-2 rounded-lg shadow-md hover:bg-blue-700 transition-colors disabled:bg-slate-400">
-            {isSaving ? "Saving..." : "Save Projects"}
+            {isSaving ? "Saving..." : "Save The Project"}
           </button>
         </div>
       </div>
